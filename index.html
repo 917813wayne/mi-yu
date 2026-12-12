@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11151b">
+  <title>密语 · 一段密语，等待知音</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10141a;--panel:#1a2029;--gold:#c7a66a;--muted:#9ba4b1;--line:rgba(199,166,106,.25)}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#26303b 0%,#151b23 42%,#0d1117 100%);color:#f1eee7;font-family:system-ui,-apple-system,"Noto Sans SC","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+    .wrap{width:min(100%,440px);text-align:center}
+    .mark{width:68px;height:68px;margin:0 auto 22px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:28px;box-shadow:0 0 45px rgba(199,166,106,.08)}
+    .eyebrow{font-size:11px;letter-spacing:.34em;color:var(--gold);margin-bottom:12px}
+    h1{font-family:Georgia,"Noto Serif SC",serif;font-size:42px;font-weight:500;letter-spacing:.22em;margin:0 0 14px;padding-left:.22em}
+    .subtitle{font-family:"Noto Serif SC",serif;color:#c8c4bb;font-size:15px;letter-spacing:.12em;margin:0 0 34px}
+    .letter{position:relative;text-align:left;background:linear-gradient(145deg,rgba(34,42,53,.96),rgba(23,29,38,.98));border:1px solid var(--line);border-radius:18px;padding:27px 23px 24px;box-shadow:0 22px 70px rgba(0,0,0,.28)}
+    .letter:before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.035);border-radius:12px;pointer-events:none}
+    .letter-label{font-size:12px;letter-spacing:.18em;color:var(--gold);margin-bottom:20px}
+    label{display:block;font-size:13px;color:#c6c9ce;margin-bottom:10px}
+    input{width:100%;border:1px solid rgba(255,255,255,.13);background:#111720;color:#f5f1e8;border-radius:10px;padding:15px 14px;font-size:16px;outline:none}
+    input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(199,166,106,.12)}
+    button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:10px;background:linear-gradient(110deg,#d6bb83,#b99458);color:#171a1e;font-weight:700;font-size:15px;letter-spacing:.12em;cursor:pointer}
+    button:active{transform:translateY(1px)}
+    .notice{min-height:22px;margin:13px 0 0;color:#e1bd7c;font-size:12px;line-height:1.6}
+    .foot{margin-top:24px;color:#7f8996;font-size:11px;letter-spacing:.08em;line-height:1.8}
+    .demo{display:inline-block;margin-top:17px;padding:7px 11px;border:1px solid rgba(255,255,255,.12);border-radius:999px;color:#9da6b2;font-size:11px}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="mark" aria-hidden="true">✉</div>
+    <div class="eyebrow">A PRIVATE LITTLE LETTER</div>
+    <h1>密语</h1>
+    <p class="subtitle">一段密语，等待知音。</p>
+    <section class="letter" aria-label="密语入口">
+      <div class="letter-label">✦ &nbsp; SECRET MESSAGE &nbsp; ✦</div>
+      <label for="passcode">请输入开启密语的暗号</label>
+      <input id="passcode" type="password" placeholder="输入暗号……" autocomplete="off">
+      <button id="openBtn" type="button">解 开 密 语</button>
+      <p class="notice" id="notice" aria-live="polite">每一段密语，都有自己的期限。</p>
+    </section>
+    <div class="demo">界面预览版 · 功能尚未接入</div>
+    <p class="foot">有些话，只想说给特定的人听。<br>MI-YU · SECRET MESSAGE</p>
+  </main>
+  <script>
+    document.getElementById('openBtn').addEventListener('click', function () {
+      const value = document.getElementById('passcode').value.trim();
+      const notice = document.getElementById('notice');
+      notice.textContent = value
+        ? '这是界面预览版，暗号验证与密语读取功能还没有接入。'
+        : '请先输入暗号。';
+    });
+  </script>
+</body>
+</html>
