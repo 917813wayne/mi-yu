@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11151b">
+<title>写下密语 · MI-YU</title>
+<style>
+:root{color-scheme:dark;--gold:#c7a66a;--line:rgba(199,166,106,.25)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:26px 17px;background:radial-gradient(ellipse at 50% 0%,#26303b,#151b23 45%,#0d1117);color:#f1eee7;font-family:system-ui,-apple-system,"Noto Sans SC",sans-serif}
+main{width:min(100%,520px);margin:0 auto}
+a{color:var(--gold);text-decoration:none;font-size:13px}
+header{text-align:center;padding:28px 0 25px}
+.mark{font-size:28px;color:var(--gold);margin-bottom:12px}
+.eyebrow{font-size:11px;letter-spacing:.3em;color:var(--gold)}
+h1{font-family:Georgia,"Noto Serif SC",serif;font-weight:500;letter-spacing:.18em;font-size:32px;margin:12px 0}
+.sub{color:#b9bdc4;font-size:14px}
+.panel{background:linear-gradient(145deg,rgba(34,42,53,.97),rgba(23,29,38,.98));border:1px solid var(--line);border-radius:17px;padding:23px 19px;box-shadow:0 22px 70px #0005}
+.field{margin-bottom:21px}
+label{display:block;color:#d8c69e;font-size:13px;margin-bottom:9px}
+input,textarea,select{width:100%;border:1px solid #ffffff26;background:#111720;color:#f5f1e8;border-radius:10px;padding:13px;font:inherit;font-size:15px;outline:none}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+.hint{font-size:11px;color:#8e98a5;line-height:1.6;margin-top:7px}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(110deg,#d6bb83,#b99458);color:#171a1e;font-weight:700;font-size:15px;letter-spacing:.1em}
+.notice{margin-top:16px;padding:13px;border:1px solid #c7a66a55;border-radius:10px;color:#d8c69e;font-size:12px;line-height:1.7}
+footer{text-align:center;color:#7f8996;font-size:11px;margin:22px 0}
+</style>
+</head>
+<body>
+<main>
+<a href="./">← 返回密语首页</a>
+<header>
+<div class="mark">✉</div>
+<div class="eyebrow">WRITE A SECRET NOTE</div>
+<h1>写下密语</h1>
+<p class="sub">把想说的话，留给值得开启的人。</p>
+</header>
+<section class="panel">
+<div class="field">
+<label for="message">你的密语内容</label>
+<textarea id="message" placeholder="在这里写下想分享的话……"></textarea>
+<div class="hint">建议先用虚构内容体验界面，不要填写真实隐私。</div>
+</div>
+<div class="field">
+<label for="password">设置开启暗号</label>
+<input id="password" type="password" placeholder="设置一个暗号" autocomplete="new-password">
+</div>
+<div class="field">
+<label for="expiry">设置有效期限</label>
+<select id="expiry">
+<option value="1">1 天</option>
+<option value="3">3 天</option>
+<option value="7" selected>7 天</option>
+<option value="30">30 天</option>
+</select>
+</div>
+<button id="preview" type="button">预览设置</button>
+<div class="notice" id="notice" aria-live="polite">当前是界面原型：点击按钮只会检查填写情况，不会保存内容、验证暗号或生成分享链接。</div>
+</section>
+<footer>MI-YU · 有些话，只想说给特定的人听。</footer>
+</main>
+<script>
+document.getElementById('preview').addEventListener('click',()=>{
+ const message=document.getElementById('message').value.trim();
+ const password=document.getElementById('password').value;
+ const expiry=document.getElementById('expiry').value;
+ const notice=document.getElementById('notice');
+ if(!message||!password){notice.textContent='请先填写密语内容和暗号。此页面仅供界面体验，不会保存你输入的内容。';return;}
+ notice.textContent='填写检查通过。你选择了 '+expiry+' 天有效期。注意：目前不会保存密语，也不会生成可分享链接；刷新页面后内容会消失。';
+});
+</script>
+</body>
+</html>
